@@ -1,0 +1,299 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom'; 
+
+const AuthForm = ({ mode = 'signin', onGoogleSignIn, onSubmit }) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    password: '',
+    agreeTerms: false,
+  });
+
+  const isSignUp = mode === 'signup';
+
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (onSubmit) {
+      onSubmit(formData);
+    }
+  };
+
+  const handleGoogleSignIn = () => {
+    if (onGoogleSignIn) {
+      onGoogleSignIn();
+    }
+  };
+
+  return (
+    <section className="relative overflow-hidden z-10 pt-[160px] pb-[100px] flex justify-center">
+      <div className="container">
+        <div className="flex flex-wrap mx-[-16px]">
+          <div className="w-full px-4">
+            <div className="max-w-[520px] mx-auto bg-white dark:bg-dark rounded-xl p-10 sm:p-12 shadow-one dark:shadow-signUp">
+              <h3 className="font-bold text-black dark:text-white text-3xl sm:text-4xl mb-4 text-center">
+                {isSignUp ? 'Create Your Account' : 'Sign In to Your Account'}
+              </h3>
+              <p className="font-medium text-base text-body-color mb-10 text-center">
+                {isSignUp ? 'Join us today, it’s free and easy!' : 'Access your account for a seamless experience.'}
+              </p>
+              <form onSubmit={handleSubmit}>
+                {isSignUp && (
+                  <div className="mb-6">
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-semibold text-dark dark:text-white mb-2"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Enter your full name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      className="w-full border border-gray-200 dark:border-gray-600 dark:bg-dark-bg rounded-lg py-3 px-5 text-body-color text-base placeholder-body-color outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300"
+                    />
+                  </div>
+                )}
+                <div className="mb-6">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-semibold text-dark dark:text-white mb-2"
+                  >
+                    {isSignUp ? 'Work Email' : 'Email Address'}
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className="w-full border border-gray-200 dark:border-gray-600 dark:bg-dark-bg rounded-lg py-3 px-5 text-body-color text-base placeholder-body-color outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300"
+                  />
+                </div>
+                <div className="mb-6">
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-semibold text-dark dark:text-white mb-2"
+                  >
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    value={formData.password}
+                    onChange={handleInputChange}
+                    className="w-full border border-gray-200 dark:border-gray-600 dark:bg-dark-bg rounded-lg py-3 px-5 text-body-color text-base placeholder-body-color outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300"
+                  />
+                </div>
+                <div className="flex mb-8">
+                  {isSignUp ? (
+                    <label
+                      htmlFor="checkboxLabel"
+                      className="flex cursor-pointer text-body-color text-sm font-medium select-none items-center"
+                    >
+                      <div className="relative">
+                        <input
+                          type="checkbox"
+                          id="checkboxLabel"
+                          name="agreeTerms"
+                          className="sr-only"
+                          checked={formData.agreeTerms}
+                          onChange={handleInputChange}
+                        />
+                        <div className="box flex items-center justify-center w-5 h-5 rounded border border-body-color dark:border-white dark:border-opacity-20 mr-3 transition-all duration-200">
+                          <span className={formData.agreeTerms ? 'opacity-100' : 'opacity-0'}>
+                            <svg
+                              width="12"
+                              height="9"
+                              viewBox="0 0 12 9"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M10.5 1.5L4.5 7.5L1.5 4.5"
+                                stroke="#3056D3"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                      <span>
+                        I agree to the{' '}
+                        <Link to="/terms" className="text-primary hover:underline">
+                          Terms and Conditions
+                        </Link>{' '}
+                        and{' '}
+                        <Link to="/privacy" className="text-primary hover:underline">
+                          Privacy Policy
+                        </Link>
+                      </span>
+                    </label>
+                  ) : (
+                    <div className="flex items-center justify-between w-full">
+                      <label
+                        htmlFor="checkboxLabel"
+                        className="flex cursor-pointer text-body-color text-sm font-medium select-none items-center"
+                      >
+                        <div className="relative">
+                          <input
+                            type="checkbox"
+                            id="checkboxLabel"
+                            name="agreeTerms"
+                            className="sr-only"
+                            checked={formData.agreeTerms}
+                            onChange={handleInputChange}
+                          />
+                          <div className="box flex items-center justify-center w-5 h-5 rounded border border-body-color dark:border-white dark:border-opacity-20 mr-3 transition-all duration-200">
+                            <span className={formData.agreeTerms ? 'opacity-100' : 'opacity-0'}>
+                              <svg
+                                width="12"
+                                height="9"
+                                viewBox="0 0 12 9"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  d="M10.5 1.5L4.5 7.5L1.5 4.5"
+                                  stroke="#3056D3"
+                                  strokeWidth="1.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                        Keep me signed in
+                      </label>
+                      <Link
+                        to="/forgot-password"
+                        className="text-primary text-sm font-medium hover:underline"
+                      >
+                        Forgot Password?
+                      </Link>
+                    </div>
+                  )}
+                </div>
+                <div className="mb-6">
+                  <button
+                    type="submit"
+                    className="w-full flex items-center justify-center text-base font-semibold text-white bg-gradient-to-r from-blue-500 to-indigo-600 py-4 px-9 hover:shadow-signUp hover:bg-opacity-90 transition duration-300 ease-in-out rounded-lg"
+                  >
+                    {isSignUp ? 'Sign Up' : 'Sign In'}
+                  </button>
+                </div>
+              </form>
+              <div className="flex items-center justify-center mb-6">
+                <span className="max-w-[80px] w-full h-[1px] bg-body-color dark:bg-gray-600"></span>
+                <p className="w-full px-5 text-body-color dark:text-gray-300 text-center text-sm font-medium">
+                  {isSignUp ? 'Or sign up with' : 'Or sign in with'}
+                </p>
+                <span className="max-w-[80px] w-full h-[1px] bg-body-color dark:bg-gray-600"></span>
+              </div>
+              <button
+                onClick={handleGoogleSignIn}
+                className="w-full flex items-center justify-center p-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white hover:bg-opacity-90 rounded-lg shadow-one dark:shadow-signUp transition duration-300"
+              >
+                <span className="mr-3">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clipPath="url(#clip0_95:967)">
+                      <path
+                        d="M20.0001 10.2216C20.0122 9.53416 19.9397 8.84776 19.7844 8.17725H10.2042V11.8883H15.8277C15.7211 12.539 15.4814 13.1618 15.1229 13.7194C14.7644 14.2769 14.2946 14.7577 13.7416 15.1327L13.722 15.257L16.7512 17.5567L16.961 17.5772C18.8883 15.8328 19.9997 13.266 19.9997 10.2216"
+                        fill="#4285F4"
+                      />
+                      <path
+                        d="M10.2042 20.0001C12.9592 20.0001 15.2721 19.1111 16.9616 17.5778L13.7416 15.1332C12.88 15.7223 11.7235 16.1334 10.2042 16.1334C8.91385 16.126 7.65863 15.7206 6.61663 14.9747C5.57464 14.2287 4.79879 13.1802 4.39915 11.9778L4.27957 11.9878L1.12973 14.3766L1.08856 14.4888C1.93689 16.1457 3.23879 17.5387 4.84869 18.512C6.45859 19.4852 8.31301 20.0005 10.2046 20.0001"
+                        fill="#34A853"
+                      />
+                      <path
+                        d="M4.39911 11.9777C4.17592 11.3411 4.06075 10.673 4.05819 9.99996C4.0623 9.32799 4.17322 8.66075 4.38696 8.02225L4.38127 7.88968L1.19282 5.4624L1.08852 5.51101C0.372885 6.90343 0.00012207 8.4408 0.00012207 9.99987C0.00012207 11.5589 0.372885 13.0963 1.08852 14.4887L4.39911 11.9777Z"
+                        fill="#FBBC05"
+                      />
+                      <path
+                        d="M10.2042 3.86663C11.6663 3.84438 13.0804 4.37803 14.1498 5.35558L17.0296 2.59996C15.1826 0.901848 12.7366 -0.0298855 10.2042 -3.6784e-05C8.3126 -0.000477834 6.45819 0.514732 4.8483 1.48798C3.2384 2.46124 1.93649 3.85416 1.08813 5.51101L4.38775 8.02225C4.79132 6.82005 5.56974 5.77231 6.61327 5.02675C7.6568 4.28118 8.91279 3.87541 10.2042 3.86663Z"
+                        fill="#EB4335"
+                      />
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_95:967">
+                        <rect width="20" height="20" fill="white" />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                </span>
+                {isSignUp ? 'Sign Up with Google' : 'Sign In with Google'}
+              </button>
+              <p className="font-medium text-base text-body-color dark:text-gray-300 text-center mt-6">
+                {isSignUp ? 'Already have an account?' : 'Don’t have an account?'}{' '}
+                <Link
+                  to={isSignUp ? '/signin' : '/signup'}
+                  className="text-primary hover:underline font-semibold"
+                >
+                  {isSignUp ? 'Sign In' : 'Sign Up'}
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute left-0 top-0 z-[-1]">
+        <svg width="1440" height="969" viewBox="0 0 1440 969" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <mask id="mask0_95:1005" style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="969">
+            <rect width="1440" height="969" fill="#090E34" />
+          </mask>
+          <g mask="url(#mask0_95:1005)">
+            <path
+              opacity="0.15"
+              d="M1086.96 297.978L632.959 554.978L935.625 535.926L1086.96 297.978Z"
+              fill="url(#paint0_linear_95:1005)"
+            />
+            <path
+              opacity="0.15"
+              d="M1324.5 755.5L1450 687V886.5L1324.5 967.5L-10 288L1324.5 755.5Z"
+              fill="url(#paint1_linear_95:1005)"
+            />
+          </g>
+          <defs>
+            <linearGradient
+              id="paint0_linear_95:1005"
+              x1="1178.4"
+              y1="151.853"
+              x2="780.959"
+              y2="453.581"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#3B82F6" />
+              <stop offset="1" stopColor="#7C3AED" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient
+              id="paint1_linear_95:1005"
+              x1="160.5"
+              y1="220"
+              x2="1099.45"
+              y2="1192.04"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#3B82F6" />
+              <stop offset="1" stopColor="#7C3AED" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </section>
+  );
+};
+
+export default AuthForm;
